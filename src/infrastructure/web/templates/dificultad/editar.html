@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Dificultad - Clean Architecture{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-edit me-2"></i>Editar Dificultad
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre de la Dificultad</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="nombre" 
+                               name="nombre" 
+                               value="{{ dificultad.nombre }}"
+                               required 
+                               maxlength="100"
+                               placeholder="Ingrese el nombre de la dificultad">
+                        <div class="form-text">El nombre debe ser único y no puede estar vacío.</div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('dificultad.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Actualizar Dificultad
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Información adicional -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Información de la Dificultad
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>ID:</strong> {{ dificultad.id }}
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Creada:</strong> {{ dificultad.created_at.strftime('%d/%m/%Y %H:%M') if dificultad.created_at else 'N/A' }}
+                    </div>
+                </div>
+                {% if dificultad.updated_at and dificultad.updated_at != dificultad.created_at %}
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <strong>Última actualización:</strong> {{ dificultad.updated_at.strftime('%d/%m/%Y %H:%M') }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
